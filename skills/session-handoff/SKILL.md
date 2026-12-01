@@ -85,24 +85,28 @@ localhost:8000/health` returned 200 at 14:20" does not.
 A handoff that leaves the board stale hands the next session a wrong picture: cards
 "In progress" that nobody is working on, issues finished but open, work with no issue
 at all. After a handoff these are rarely tidied, so do it every time, before writing,
-in any repo with `.github/board.env` (the `project-tracking` skill has the commands).
+in any repo with `.github/board.env` (the `project-tracking` skill has the commands;
+a repo without one skips this section).
 
 1. `scripts/board.sh sync`, then `sync --apply` for the drift it finds.
 2. Every card **In progress**: is something running on it, or a branch with commits?
    A branch (or another session's worktree) means someone owns it: leave the card.
    Move it back to Ready only when you know the work stopped (you stopped it, or the
    branch was deleted or merged), and say so.
-3. Every card **In review**: is its PR open? Merged PRs belong in Done with the issue
-   closed; a PR closed unmerged sends the card back.
+3. Every card **In review**: is its PR open? After a merge, the issue goes to Done and
+   is closed only if its acceptance is all met and no other PR for it (`Refs #N`) is
+   still to come; otherwise back to In progress or Ready. A PR closed unmerged sends
+   the card back.
 4. Every issue you **touched this session**: right column, acceptance boxes ticked for
    what is done, and a short comment with the state (what landed, what is left, the
    PR or commit). Close an issue only when all its acceptance is met and no other PR
    for it (`Refs #N`, multi-PR work) is still open.
-5. Work you did that has **no issue**: open one (a retro `type:chore` for ops), so the
-   next session can find it.
-6. Every ticket whose work your **Next** section starts: open, on the board, in Ready
-   (In progress if something is running on it), with a priority. A ticket Next only
-   reviews or merges stays In review.
+5. Work you did that has **no issue** and needed one: open it (a retro `type:chore`
+   for ops), so the next session can find it. Work the tracking standard exempts
+   (`no-issue`: handoff notes, dependency bumps) stays without.
+6. Every ticket whose work your **Next** section starts: open, on the board, with a
+   priority, in Ready, or In progress if something runs on it or its branch exists.
+   A ticket Next only reviews or merges stays In review.
 7. Follow-ups you noticed: filed as Backlog issues with a priority, not only listed in
    the handoff.
 
@@ -135,7 +139,8 @@ lives with a person rather than nowhere.
 When a session opens on work you did not do, or the user asks where things stand,
 read the handoff before acting. Then treat it as evidence rather than truth: it was
 accurate when written and the repository has moved since. Re-run the state checks
-above and `scripts/board.sh sync` (a dry run), and reconcile. When the user only asked
+above and, in a repo with `.github/board.env`, `scripts/board.sh sync` (a dry run),
+and reconcile. When the user only asked
 where things stand, report the drift rather than fixing it; tidy the board when you
 take up the work. Where the document and the repository disagree, the repository
 wins and the document needs a correction, which is itself the first useful thing you
