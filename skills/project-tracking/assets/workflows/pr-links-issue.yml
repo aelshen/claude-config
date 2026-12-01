@@ -9,7 +9,9 @@ name: PR links an issue
 
 on:
   pull_request:
-    types: [opened, edited, reopened, labeled, unlabeled]  # not synchronize: pushes don't change the body, and each run bills a minute
+    # synchronize: a push (e.g. `gh pr update-branch`) gets the check too, so the merge guard sees a check on the new
+    # head; a docs-only PR has no other. It costs one billed minute per push, and pushes are few (push once per PR).
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
 
 permissions: {}
 

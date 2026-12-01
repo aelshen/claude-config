@@ -248,7 +248,19 @@ GitHub Actions minutes on private repos are billed and capped. On 2026-11-27 Lan
 - **CI runs on pull requests only**, never again on `push` to main after a merge (squash merges onto an up-to-date base were already checked). Changes that touch only docs, `*.md`, mockups or other non-app folders skip CI with `paths-ignore`; keep a light always-on check (e.g. the issue link) so the merge guard sees a check.
 - **Before adding or changing a workflow**, say what it costs per PR in minutes. Prefer one job; no matrix unless asked; cache dependencies.
 - **When Actions cannot run** (billing, outage): run the workflow's own steps locally on the head commit, record them in the PR body under `## CI`, and with the owner's yes merge with the guard's own override `CODEX_GUARD=off gh pr merge ...` (never through the API around the guard).
-- **Audit** a repo's workflows the first time you work in it this week: a `push: branches: [main]` trigger beside `pull_request`, or no `paths-ignore`, is a finding to fix.
+- **Audit** a repo's workflows the first time you work in it this week: a `push: branches: [main]` trigger beside `pull_request`, or no `paths-ignore`, is a finding to fix. (A deploy job on main, such as building the image the server pulls, may keep one test run before it builds; say why in the workflow.)
+- **Merge an up-to-date PR only.** PR checks that ran on an older `main` say nothing about the merged result: two PRs can each pass and break `main` together. The merge guard refuses a PR that is behind its base; `gh pr update-branch <n>`, wait for its checks, then merge. A docs-only PR only re-runs the light checks, so updating it costs seconds.
+- **Every PR-body edit re-runs checks** that trigger on `edited` (the issue-link check does): write the body complete at `gh pr create`, including the review section once you have it.
+
+## EAS builds (all Expo apps)
+
+Expo's Free plan gives each Expo account 15 iOS and 15 Android builds a month (apps on one account share them), reset on the 1st; failed and cancelled builds count. In November 2026 one night of iPhone test builds (arabayya, 2026-11-18) used most of the month's iOS builds, and the store release then had no build left. Every Expo repo, every session:
+
+- **Build on the Mac by default:** `eas build --local` never counts against the quota (Xcode, fastlane, CocoaPods, JDK 17 and the Android SDK are installed). Use a cloud build only when the owner asks for one. arabayya's `app/README.md` ("Build on the Mac") has the commands and traps: `SENTRY_DISABLE_AUTO_UPLOAD=true` without a local Sentry token, and Apple's WWDR G3 certificate in the login keychain.
+- **A JavaScript-only change is an `eas update`, not a build:** to the `preview` channel for testers, `production` for everyone. Build only for native changes (a package with native code, a plugin, an SDK bump, native `app.json` fields), and batch them. Never cancel and restart a build for a small change.
+- **A local build leaves no record on EAS:** keep the `Resolved runtime version` from its log. An update reaches a build only if its resolved runtime version equals the build's: with `runtimeVersion.policy: fingerprint` (arabayya) that is the fingerprint hash (`eas fingerprint:generate`), with `appVersion` (Checkpoint) it is the app version. Check before publishing; EAS's own build list will show an older build.
+- **Version numbers:** Apple takes no new build for a version it has already approved; bump `version` in `app.json` first. Under `appVersion` that bump is a new runtime too, so builds on the old version stop taking updates. The other way round matters as much: under `appVersion`, a native change needs a version bump, or an update that uses the new native code reaches old builds of the same version and can crash them.
+- **Before a cloud build**, check what's left: `npx eas-cli@latest account:usage <account>`. Keep one iOS and one Android build spare for a store release.
 
 ## Communication Preferences
 

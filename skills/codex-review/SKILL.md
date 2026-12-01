@@ -30,8 +30,9 @@ calls.
 5. When the PR is settled: `scripts/codex-review.sh mark <pr> <real> <noise> "note"`.
 6. Merge only after CI has finished. The merge guard (`scripts/merge-guard.sh`, a PreToolUse hook) refuses
    `gh pr merge` in a configured repo while a check is pending, before any check is registered (right after a push
-   `gh pr checks --watch` returns at once), on failed checks, or without the section. `CODEX_GUARD=off gh pr merge ...`
-   overrides it for one command.
+   `gh pr checks --watch` returns at once), on failed checks, without the section, or when the PR is behind its base
+   (its checks ran on an older `main`: `gh pr update-branch <n>`, wait, merge; skipped when `CODEX_REQUIRE_CI=0`).
+   `CODEX_GUARD=off gh pr merge ...` overrides it for one command.
 
 ## Which reviewer
 
