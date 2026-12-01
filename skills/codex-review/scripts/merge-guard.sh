@@ -63,7 +63,18 @@ if [ $code -ne 0 ]; then
 fi
 # Behind the base: the checks ran on an older main. (A repo with no CI, CODEX_REQUIRE_CI=0, has nothing to re-check.)
 grep -qE '^CODEX_REQUIRE_CI="?0' <<<"$conf" && exit 0
-refs=$("${view[@]}" --json baseRefName,headRefOid -q '.baseRefName + " " + .headRefOid' 2>/dev/null) || exit 0
+refs=$("${view[@]}" --json baseRefName,headRefOid -q '.baseRefName + " " + .headRefOid' 2>/dev/null)
+behind=$([ -n "$refs" ] && gh api "repos/$repo/compare/${refs% *}...${refs#* }" -q .behind_by 2>/dev/null)
+again="${target:+$target }${repo:+-R $repo}"
+if ! [[ "$behind" =~ ^[0-9]+$ ]]; then  # unknown is not "up to date"
+  echo "Blocked: could not tell whether PR $pr is up to date with its base (GitHub lookup failed). Retry the merge in a minute; CODEX_GUARD=off overrides." >&2
+  exit 2
+fi
+if [ "$behind" -gt 0 ]; then
+  echo "Blocked: PR $pr is $behind commit(s) behind ${refs% *}, so its CI ran on an older base. Update it (gh pr update-branch $again), wait for its checks (gh pr checks $again --watch -i 30), then merge. A PR whose paths run no CI only re-runs the light checks." >&2
+  exit 2
+fi
+exit 0
 behind=$(gh api "repos/$repo/compare/${refs% *}...${refs#* }" -q .behind_by 2>/dev/null || echo 0)
 if [ "${behind:-0}" -gt 0 ] 2>/dev/null; then
   echo "Blocked: PR $pr is $behind commit(s) behind ${refs% *}, so its CI ran on an older base. Update it (gh pr update-branch ${target}), wait for its checks (gh pr checks --watch -i 30), then merge. A PR whose paths run no CI only re-runs the light checks." >&2
