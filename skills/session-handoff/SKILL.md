@@ -33,11 +33,17 @@ Append a dated section. Never rewrite history: a superseded entry with a line sa
 it was superseded is more useful than a clean file, because it tells the reader which
 way the thinking moved.
 
-Six things, in this order. Skip a heading only when it has nothing in it.
+Seven things, in this order. Skip a heading only when it has nothing in it.
 
 **State.** What is done, what is in flight, what is untouched. Name branches and
 commit hashes, because a hash survives a description. Say whether everything is
-pushed and clean.
+pushed and clean. Mark every piece of unfinished work **RUNNING** (a process, job or
+build is working on it now: name it and how to check it) or **QUEUED** (nothing is
+working on it). Never let planned work read as if it were under way: an owner who
+reads "verb builds next" as "verb builds going" loses a day (arabayya, 2026-12-01).
+
+**Board.** What the board review below found and what you changed: cards moved,
+issues closed or opened, comments posted. One line if it was already in step.
 
 **Decisions and why.** The reasoning, not the outcome. "We reverted X because it
 measured worse on every axis and the measurement that settled it was Y" stops the
@@ -74,6 +80,41 @@ Check any service the work depends on is actually up, and say so with the comman
 you ran. "The API is running" ages badly; "`curl -s -o /dev/null -w '%{http_code}'
 localhost:8000/health` returned 200 at 14:20" does not.
 
+## Review the ticket board (required)
+
+A handoff that leaves the board stale hands the next session a wrong picture: cards
+"In progress" that nobody is working on, issues finished but open, work with no issue
+at all. After a handoff these are rarely tidied, so do it every time, before writing,
+in any repo with `.github/board.env` (the `project-tracking` skill has the commands;
+a repo without one skips this section).
+
+1. `scripts/board.sh sync`, then `sync --apply` for the drift it finds.
+2. Every card **In progress**: is something running on it, or a branch with commits?
+   A branch (or another session's worktree) means someone owns it: leave the card.
+   Move it back to Ready only when you know the work stopped (you stopped it, or the
+   branch was deleted or merged), and say so.
+3. Every card **In review**: is its PR open? After a merge, the issue goes to Done and
+   is closed only if its acceptance is all met and no other PR for it (`Refs #N`) is
+   still to come; otherwise back to In progress or Ready. A PR closed unmerged sends
+   the card back.
+4. Every issue you **touched this session**: right column, acceptance boxes ticked for
+   what is done, and a short comment with the state (what landed, what is left, the
+   PR or commit). Close an issue only when all its acceptance is met and no other PR
+   for it (`Refs #N`, multi-PR work) is still open.
+5. Work you did that has **no issue** and needed one: open it (a retro `type:chore`
+   for ops), so the next session can find it. Work the tracking standard exempts
+   (`no-issue`: handoff notes, dependency bumps) stays without.
+6. Every ticket whose work your **Next** section starts: open, on the board, with a
+   priority, in Ready, or In progress if something runs on it or its branch exists.
+   A ticket Next only reviews or merges stays In review.
+7. Follow-ups you noticed: filed as Backlog issues with a priority, not only listed in
+   the handoff.
+
+Record the result under **Board**. Pace the calls (`gh` shares one hourly quota across
+sessions): one `sync`, then single moves, never a loop. If GitHub is unavailable or the
+quota is spent, write the handoff anyway from verified local state and list under
+**Board** what is still to check or move: the review never blocks saving the notes.
+
 ## Make the next session find it
 
 Writing the handoff is half the job. Nothing reads it automatically, and a handoff
@@ -98,7 +139,10 @@ lives with a person rather than nowhere.
 When a session opens on work you did not do, or the user asks where things stand,
 read the handoff before acting. Then treat it as evidence rather than truth: it was
 accurate when written and the repository has moved since. Re-run the state checks
-above and reconcile. Where the document and the repository disagree, the repository
+above and, in a repo with `.github/board.env`, `scripts/board.sh sync` (a dry run),
+and reconcile. When the user only asked
+where things stand, report the drift rather than fixing it; tidy the board when you
+take up the work. Where the document and the repository disagree, the repository
 wins and the document needs a correction, which is itself the first useful thing you
 can do in that session.
 
