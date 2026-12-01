@@ -77,9 +77,3 @@ if [ "$behind" -gt 0 ]; then
   exit 2
 fi
 exit 0
-behind=$(gh api "repos/$repo/compare/${refs% *}...${refs#* }" -q .behind_by 2>/dev/null || echo 0)
-if [ "${behind:-0}" -gt 0 ] 2>/dev/null; then
-  echo "Blocked: PR $pr is $behind commit(s) behind ${refs% *}, so its CI ran on an older base. Update it (gh pr update-branch ${target}), wait for its checks (gh pr checks --watch -i 30), then merge. A PR whose paths run no CI only re-runs the light checks." >&2
-  exit 2
-fi
-exit 0
