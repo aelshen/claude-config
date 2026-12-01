@@ -9,6 +9,7 @@ input=$(cat)
 cmd=$(jq -r '.tool_input.command // ""' <<<"$input")
 [[ "$cmd" =~ (^|[;&|[:space:]])gh[[:space:]]+pr[[:space:]]+merge([[:space:]]|$) ]] || exit 0
 [[ "$cmd" == *CODEX_GUARD=off* ]] && exit 0
+[[ "$cmd" == *--disable-auto* ]] && exit 0  # cancelling auto-merge merges nothing
 cwd=$(jq -r '.cwd // ""' <<<"$input")
 cd "${cwd:-.}" 2>/dev/null || exit 0
 # a `cd <dir> &&` in front of the merge decides the local repo
@@ -64,7 +65,8 @@ fi
 # Behind the base: the checks ran on an older main. (A repo with no CI, CODEX_REQUIRE_CI=0, has nothing to re-check.)
 grep -qE '^CODEX_REQUIRE_CI="?0' <<<"$conf" && exit 0
 refs=$("${view[@]}" --json baseRefName,headRefOid -q '.baseRefName + " " + .headRefOid' 2>/dev/null)
-behind=$([ -n "$refs" ] && gh api "repos/$repo/compare/${refs% *}...${refs#* }" -q .behind_by 2>/dev/null)
+base=$(jq -rn --arg b "${refs% *}" '$b|@uri')  # a branch name may hold #, ? or %
+behind=$([ -n "$refs" ] && gh api "repos/$repo/compare/$base...${refs#* }" -q .behind_by 2>/dev/null)
 again="${target:+$target }${repo:+-R $repo}"
 if ! [[ "$behind" =~ ^[0-9]+$ ]]; then  # unknown is not "up to date"
   echo "Blocked: could not tell whether PR $pr is up to date with its base (GitHub lookup failed). Retry the merge in a minute; CODEX_GUARD=off overrides." >&2
