@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Bash): before `gh pr merge` in a repo that has .github/codex-review.env, refuse when the PR body has
 # no "Codex review" or "Peer review" section (a "skipped (...)" line counts), or when its CI checks are still running or not yet
-# registered (right after a push `gh pr checks --watch` returns at once, so a merge can beat CI). Anything else passes.
+# registered (right after a push `gh pr checks --watch` returns at once, so a merge can beat CI), or when the PR is
+# behind its base branch: CI runs on PRs only (CLAUDE.md "CI minutes"), so checks from an older base say nothing about
+# what lands; two PRs that each pass can break main together. Anything else passes.
 # Override for one command: start it with CODEX_GUARD=off.
 input=$(cat)
 cmd=$(jq -r '.tool_input.command // ""' <<<"$input")
@@ -57,6 +59,14 @@ if grep -q "no checks reported" <<<"$checks"; then
 fi
 if [ $code -ne 0 ]; then
   echo "Blocked: CI checks on PR $pr failed:" >&2; grep -vE '\bpass\b|skipping' <<<"$checks" | head -5 >&2
+  exit 2
+fi
+# Behind the base: the checks ran on an older main. (A repo with no CI, CODEX_REQUIRE_CI=0, has nothing to re-check.)
+grep -qE '^CODEX_REQUIRE_CI="?0' <<<"$conf" && exit 0
+refs=$("${view[@]}" --json baseRefName,headRefOid -q '.baseRefName + " " + .headRefOid' 2>/dev/null) || exit 0
+behind=$(gh api "repos/$repo/compare/${refs% *}...${refs#* }" -q .behind_by 2>/dev/null || echo 0)
+if [ "${behind:-0}" -gt 0 ] 2>/dev/null; then
+  echo "Blocked: PR $pr is $behind commit(s) behind ${refs% *}, so its CI ran on an older base. Update it (gh pr update-branch ${target}), wait for its checks (gh pr checks --watch -i 30), then merge. A PR whose paths run no CI only re-runs the light checks." >&2
   exit 2
 fi
 exit 0
