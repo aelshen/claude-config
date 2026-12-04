@@ -74,8 +74,8 @@ plan and added the content, licensing and store rules below.
    - any outreach email (university, creator, wiki, newsletter), short and personal, from `references/voice.md`;
    - one build-in-public post for the Side Quest Nexus account if there's a real story that week.
    Every item is a draft the owner can post as-is or change.
-3. **The owner approves; Claude publishes** the approved items to the channels named in the approval, the product's
-   Facebook Page included, (or the owner posts it themselves and tells the session). The session adds a row to `log.tsv`.
+3. **The owner approves; Claude publishes** the approved social posts and shorts (never community replies, outreach,
+   emails or DMs: the owner sends those) to the channels named in the approval, the product's Facebook Page included, (or the owner posts it themselves and tells the session). The session adds a row to `log.tsv`.
 4. **Follow up**: replies to answer (drafted), results a week later (views, clicks, installs if known, replies).
    Every few weeks, a short "what's working" note at the top of `log.tsv`'s companion `notes.md`: drop what
    doesn't work, do more of what does.
@@ -110,9 +110,9 @@ Read `references/accounts.md` before creating or changing any account. In short:
 
 - One set of accounts per product (TikTok, YouTube, Instagram as needed, and a **Facebook Page**) plus one Side
   Quest Nexus account on Bluesky (and X if the owner wants it). **Every social update goes to the product's
-  Facebook Page too** (owner, 2026-12-03), same caption and media as the Buffer channels, unless the audio
-  is licensed for one platform only (e.g. TikTok's Commercial Music Library): then render a Facebook version with
-  audio cleared for it (rule 4). Free Buffer holds only 3
+  Facebook Page too** (owner, 2026-12-03), same caption and media as the Buffer channels, and every
+  destination must be cleared for the audio (rule 4): music licensed for one platform only (e.g. TikTok's Commercial
+  Music Library) gets a separate render per destination, or the post skips that destination. Free Buffer holds only 3
   channels, so Facebook is posted directly: Pages sit in the Meta Business portfolio "Side Quest Nexus" (login
   admin@sidequest.nexus); `ptemp on facebook 60` first; attach media with `setInputFiles` on the composer's file
   input (clicking Photo/video attaches twice); turn on "Add AI label" on the settings screen for AI-narrated
