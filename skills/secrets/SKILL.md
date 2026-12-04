@@ -76,6 +76,13 @@ These keep key values out of transcripts, which are stored.
 5. Temporary files holding values go in the session scratchpad with `umask 077`, and are deleted in the same
    command that uses them.
 6. Use `--silent --telemetry=false` in scripts and scheduled jobs.
+7. **Pick the org per command; never log in again to switch.** The CLI has ONE user session per Mac, scoped to
+   one org, shared by every agent: logging in for kuudoh (its own org) moved every Side Quest session to kuudoh
+   (2026-12-04, PlayPatch deploys got `403 This project does not belong to your selected organization`). Every
+   Side Quest command runs with `INFISICAL_ORG="Side Quest Nexus"` (or `--org "Side Quest Nexus"`); kuudoh's
+   commands set kuudoh's org the same way. The flag overrides the session's org for that command only and needs no
+   re-login. Repo scripts that call `infisical` set `export INFISICAL_ORG="${INFISICAL_ORG:-Side Quest Nexus}"`
+   at the top. `.infisical.yaml` has no org field (`general.org` is ignored, checked on CLI 0.44.5).
 
 ## Adopting it in a repo
 
@@ -164,6 +171,7 @@ The VPS identity's client id and secret live in a root-only file on the host (e.
 |---|---|
 | `403 ... not allowed to describeSecret on secrets` | Identity not added to the project, or its project role is "No access". Set Viewer. |
 | `Could not fetch secrets` with a machine token | Same as above, or the token expired (log in again each run; don't cache tokens). |
+| `403 ... This project does not belong to your selected organization` | The shared login is on another org (someone logged in for kuudoh). Don't re-login: set `INFISICAL_ORG="Side Quest Nexus"` (rule 7). |
 | `infisical login` dies with `error: ^D` / `Unable to parse domain url` | Run interactively in a real Terminal, not through `!`. |
 | `ERROR secrets: Keychain item ... missing` in a job log | The Keychain items were never created, or were created under a different service name. |
 | App still uses an old key | A stale value in the process environment, or the job wasn't restarted. Infisical values only reach a process when it starts. |
