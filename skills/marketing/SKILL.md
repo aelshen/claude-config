@@ -17,7 +17,9 @@ plan and added the content, licensing and store rules below.
 
 1. **Claude publishes only what the owner approved; it never comments, likes, follows or messages on the owner's
    behalf.** It drafts, asks only the owner-only choices (private lines, positioning), and on the owner's explicit
-   go-ahead publishes the approved posts itself (Buffer for TikTok/Instagram/YouTube, Facebook Pages from the signed-in
+   go-ahead publishes exactly the posts and channels that go-ahead names (a packet approval covers only the items and
+   destinations it lists; anything new needs its own yes), one at a time with the owner's session open, never on a
+   schedule or unattended (Buffer for TikTok/Instagram/YouTube, Facebook Pages from the signed-in
    Mac browser; owner, 2026-12-03: "I don't want to do this manually"), pins where asked, and sends the links.
    Replies, comments and DMs stay with the owner. Setting an account up (profile, bio, avatar, links) is fine with
    the owner present; see Accounts.
@@ -72,7 +74,8 @@ plan and added the content, licensing and store rules below.
    - any outreach email (university, creator, wiki, newsletter), short and personal, from `references/voice.md`;
    - one build-in-public post for the Side Quest Nexus account if there's a real story that week.
    Every item is a draft the owner can post as-is or change.
-3. **The owner approves; Claude publishes** to every channel including the Facebook Page (or the owner posts it themselves and tells the session). The session adds a row to `log.tsv`.
+3. **The owner approves; Claude publishes** the approved items to the channels named in the approval, the product's
+   Facebook Page included, (or the owner posts it themselves and tells the session). The session adds a row to `log.tsv`.
 4. **Follow up**: replies to answer (drafted), results a week later (views, clicks, installs if known, replies).
    Every few weeks, a short "what's working" note at the top of `log.tsv`'s companion `notes.md`: drop what
    doesn't work, do more of what does.
@@ -107,12 +110,15 @@ Read `references/accounts.md` before creating or changing any account. In short:
 
 - One set of accounts per product (TikTok, YouTube, Instagram as needed, and a **Facebook Page**) plus one Side
   Quest Nexus account on Bluesky (and X if the owner wants it). **Every social update goes to the product's
-  Facebook Page too** (owner, 2026-12-03), same caption and media as the Buffer channels. Free Buffer holds only 3
+  Facebook Page too** (owner, 2026-12-03), same caption and media as the Buffer channels, unless the audio
+  is licensed for one platform only (e.g. TikTok's Commercial Music Library): then render a Facebook version with
+  audio cleared for it (rule 4). Free Buffer holds only 3
   channels, so Facebook is posted directly: Pages sit in the Meta Business portfolio "Side Quest Nexus" (login
   admin@sidequest.nexus); `ptemp on facebook 60` first; attach media with `setInputFiles` on the composer's file
   input (clicking Photo/video attaches twice); turn on "Add AI label" on the settings screen for AI-narrated
-  videos; portrait videos become Reels. Scripts: `~/Work/marketing/.playwright-mcp/jobs/`. Each signs up with a product email alias on the owner's Fastmail, never a
-  personal address.
+  videos; portrait videos become Reels. Scripts: `~/Work/marketing/.playwright-mcp/jobs/`. A new product's Page is
+  created inside that portfolio (Business Suite > create Page, with the owner present), never through a new Facebook
+  sign-up. Other accounts each sign up with a product email alias on the owner's Fastmail, never a personal address.
 - Claude drives the browser (Playwright) through the non-secret steps: handle availability, the sign-up form's
   name/email/birthday fields, profile, bio, avatar, links, privacy settings. **The owner types every password,
   verification code and phone number themselves**, solves any CAPTCHA, and accepts each platform's terms.
