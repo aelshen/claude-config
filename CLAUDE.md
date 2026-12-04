@@ -224,7 +224,7 @@ Log, trace and report errors the same way in every service, following the `obser
 
 ## Marketing (all products)
 
-Market every product the same way, following the `marketing` skill: community first in the owner's voice, faceless short videos from real app captures, a weekly packet the owner edits and posts (Claude never posts), social accounts set up in a browser with the owner typing every password and code, and one tracker in `~/Work/marketing/`. Each product's facts live in its repo's `marketing/BRIEF.md`, owned by that repo's session. Change the standard in the skill, never in one repo's copy.
+Market every product the same way, following the `marketing` skill: community first in the owner's voice, faceless short videos from real app captures, a weekly packet the owner approves and Claude publishes (Buffer channels plus each product's Facebook Page; replies, comments and DMs stay with the owner), social accounts set up in a browser with the owner typing every password and code, and one tracker in `~/Work/marketing/`. Each product's facts live in its repo's `marketing/BRIEF.md`, owned by that repo's session. Change the standard in the skill, never in one repo's copy.
 
 ## Remote sessions (Mac ↔ phone)
 
@@ -261,6 +261,15 @@ Expo's Free plan gives each Expo account 15 iOS and 15 Android builds a month (a
 - **A local build leaves no record on EAS:** keep the `Resolved runtime version` from its log. An update reaches a build only if its resolved runtime version equals the build's: with `runtimeVersion.policy: fingerprint` (arabayya) that is the fingerprint hash (`eas fingerprint:generate`), with `appVersion` (Checkpoint) it is the app version. Check before publishing; EAS's own build list will show an older build.
 - **Version numbers:** Apple takes no new build for a version it has already approved; bump `version` in `app.json` first. Under `appVersion` that bump is a new runtime too, so builds on the old version stop taking updates. The other way round matters as much: under `appVersion`, a native change needs a version bump, or an update that uses the new native code reaches old builds of the same version and can crash them.
 - **Before a cloud build**, check what's left: `npx eas-cli@latest account:usage <account>`. Keep one iOS and one Android build spare for a store release.
+
+## Metered tools (all repos, enforced)
+
+Agents spent the owner's whole weekly Antigravity/Neon quota in one day (2026-12-01/02: 48 review runs, ~164M tokens, each one reading the whole repo) after $44 of Mythos (2026-12-01). Both came from the same habit: calling a paid or quota tool inside a loop without checking the cost. Now enforced by the harness, not by memory:
+
+- `~/.local/bin/agy` is a metered wrapper (the real binary is at `~/.local/libexec/agy-real`). Agent calls count against `~/.claude/metered/budgets.json` (rolling 7 days) and are refused once it is spent. The `metered-guard` PreToolUse hook blocks direct use of the real binary, any change to the budgets, ledger, wrapper or hook, and cloud `eas build`.
+- **Never** edit, bypass or work around the meter. A refusal means stop and tell the owner; only he raises a budget.
+- A review gets the diff and the changed files, nothing more. Neon gets one round per branch at most (`codex-review.sh` refuses a second).
+- Before any loop over a paid or quota tool (Neon, Mythos, cloud builds, paid APIs), say what it will cost and what is left, and get the owner's yes.
 
 ## Communication Preferences
 
