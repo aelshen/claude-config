@@ -30,6 +30,7 @@ punchy, symmetrical and confident, which is exactly what reads as AI. The owner'
 - **Formal email** (professors, creators, mods of a big community): "Dear ...", full paragraphs as above, full
   name at the end.
 - **Mod messages and community posts**: same earnest, context-first shape, shorter, "Hi mods,", first name.
+- **Social captions** (Reels, TikTok, Shorts): sample `2026-11-checkpoint-reel-caption.md`. Starts "I made X because I wanted...", then the real frustration in plain words (out-of-date answers, made-up stuff, a reddit thread treated "like it's golden truth"), what it does, then the honest limits and an ask. Shorter sentences than the email; a colon before a list is fine; game names spelled out in full.
 - **Replies and comments**: casual and plain, still warm; answer the question first; the story only if it helps
   the person. (More casual samples wanted: add them to `voice-samples/` when the owner shares them.)
 

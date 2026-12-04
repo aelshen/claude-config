@@ -30,7 +30,7 @@ Faceless, real, slow enough to read. One render goes to all three platforms.
    ("checked: meanings of all 6 tapped words, verb table row 3").
 4. Build it with `promo-assets` (vertical short template for the brand); run `stills.py` and look at the stills.
 5. Write the caption (voice.md), 2 to 4 hashtags, and the credit line.
-6. Hand it over in the week's packet with the file path. The owner posts.
+6. Hand it over in the week's packet with the file path. On the owner's go-ahead, Claude publishes it (Buffer channels + the product's Facebook Page, AI label on).
 
 ## Series that fit the owner's constraints
 

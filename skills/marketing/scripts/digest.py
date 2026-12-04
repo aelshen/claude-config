@@ -339,6 +339,9 @@ def main() -> int:
                     lines.append("  - Draft: skip (not worth a reply)")
         else:
             lines.append("Nothing needs you.")
+        # places with no feed the digest can read (e.g. Reddit chat): a standing reminder to check them by hand
+        if p.get("unwatched"):
+            lines += ["", "**Not watched, check by hand:** " + "; ".join(p["unwatched"])]
         others = [it for it in new if not it.get("why")]
         if others:
             by_src: dict[str, int] = {}

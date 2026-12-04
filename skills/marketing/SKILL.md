@@ -1,12 +1,12 @@
 ---
 name: marketing
-description: "One way to market every Side Quest Nexus product (arabayya, Checkpoint, PlayPatch, and the next one): community-first outreach in the owner's voice, faceless short videos from real app captures, a weekly packet the owner edits and posts, social accounts set up and tracked (driving a browser with the owner at the keyboard for passwords and codes), and one tracker of every account, post and outreach. Use when asked about marketing, outreach, social media, TikTok/Shorts/Reels, Reddit or Discord posts, Bluesky/X, university or creator outreach, making a social account, the weekly marketing packet, or what worked. Triggers on: marketing, outreach, promote, social account, TikTok, YouTube Shorts, Reels, Instagram, Bluesky, X, Reddit, subreddit, Discord, short video, launch post, weekly packet, growth."
+description: "One way to market every Side Quest Nexus product (arabayya, Checkpoint, PlayPatch, and the next one): community-first outreach in the owner's voice, faceless short videos from real app captures, a weekly packet the owner approves and Claude publishes (Buffer channels plus each product's Facebook Page), social accounts set up and tracked (driving a browser with the owner at the keyboard for passwords and codes), and one tracker of every account, post and outreach. Use when asked about marketing, outreach, social media, TikTok/Shorts/Reels, Reddit or Discord posts, Bluesky/X, university or creator outreach, making a social account, the weekly marketing packet, or what worked. Triggers on: marketing, outreach, promote, social account, TikTok, YouTube Shorts, Reels, Instagram, Bluesky, X, Reddit, subreddit, Discord, short video, launch post, weekly packet, growth."
 ---
 
 # Marketing
 
 Every product is marketed the same way: show up where its audience already gathers, as the person who built it,
-with real material. Claude prepares; the owner edits and posts.
+with real material. Claude prepares; the owner edits and approves; Claude publishes the approved posts.
 
 Why (owner, 2026-11-12): solo founder, marketing isn't their strength, 2 to 4 hours a week, no face on camera
 (voice only if needed), and a real fear of content that reads as AI-made. Broadcasting from new accounts rarely
@@ -15,12 +15,21 @@ plan and added the content, licensing and store rules below.
 
 ## Rules (every product)
 
-1. **Claude never posts, comments, likes, follows or sends a message on the owner's behalf.** It drafts; the owner
-   edits and sends. Setting an account up (profile, bio, avatar, links) is fine with the owner present; see
-   Accounts.
+1. **Claude publishes only what the owner approved; it never comments, likes, follows or messages on the owner's
+   behalf.** It drafts, asks only the owner-only choices (private lines, positioning), and on the owner's explicit
+   go-ahead publishes the approved posts itself (Buffer for TikTok/Instagram/YouTube, Facebook Pages from the signed-in
+   Mac browser; owner, 2026-12-03: "I don't want to do this manually"), pins where asked, and sends the links.
+   Replies, comments and DMs stay with the owner. Setting an account up (profile, bio, avatar, links) is fine with
+   the owner present; see Accounts.
 2. **Real material only.** Real screen captures of the shipped app, real numbers, real stories from the work.
-   No AI avatars, AI voices, stock footage, or generated images of the app. An app feature that speaks with an AI
+   No AI avatars, stock footage, or generated images of the app. An app feature that speaks with an AI
    voice is labelled "AI voice" on screen when it is prominent, or muted.
+   **AI narration is allowed** (owner, 2026-11-18): a voice-over may be AI-generated (use the product's existing
+   TTS provider and key when it has one, e.g. arabayya's OpenAI gpt-4o-mini-tts), with the script written in the
+   owner's voice, and the platform's own AI-generated-content setting turned on when posting (TikTok's toggle,
+   YouTube's altered/synthetic disclosure). No on-screen "AI voice" label needed for narration (owner, 2026-11-19);
+   the label rule above still applies to the app's own OpenAI voice when it is shown in a capture.
+   ElevenLabs (owner's paid plan) is the narration voice; first used 2026-11-19 ("Fatima - Expressive Egyptian").
 3. **Show only what ships.** Each product's brief lists what is solid, what is early (say so) and what is not
    ready (never shown). Check every word, number and gloss on screen by hand before a clip goes out; a wrong fact in
    a niche community costs more than a missed post.
@@ -63,7 +72,7 @@ plan and added the content, licensing and store rules below.
    - any outreach email (university, creator, wiki, newsletter), short and personal, from `references/voice.md`;
    - one build-in-public post for the Side Quest Nexus account if there's a real story that week.
    Every item is a draft the owner can post as-is or change.
-3. **The owner posts**, then tells the session (or ticks the packet). The session adds a row to `log.tsv`.
+3. **The owner approves; Claude publishes** to every channel including the Facebook Page (or the owner posts it themselves and tells the session). The session adds a row to `log.tsv`.
 4. **Follow up**: replies to answer (drafted), results a week later (views, clicks, installs if known, replies).
    Every few weeks, a short "what's working" note at the top of `log.tsv`'s companion `notes.md`: drop what
    doesn't work, do more of what does.
@@ -84,6 +93,11 @@ Start each new product with a 3-week pilot of one series and one community befor
   not yet answered, and posts matching the product's `keywords` (tune them so the list stays short).
 - `--draft`: one `claude -p --model sonnet` call per product drafts replies for the flagged items from the brief
   and `references/voice.md`, or says skip. Collecting is free; drafting is a few cents of plan usage a day.
+- Places with no readable feed go in the product's `unwatched` list in `sources.json`; the digest prints them as
+  "Not watched, check by hand". Reddit chat is one (2026-11-16: a reply to the first arabayya post came by chat and
+  the digest missed it; chat has no RSS and the inbox feed doesn't include it). Modmail replies to us also land in chat.
+  Reddit emails only for chat *requests*, not chat messages, and a headless browser is stopped by Reddit's bot
+  check (don't work around it), so chat can't be read unattended today.
 - The owner reads the digest and posts what they like. The digest never posts.
 - Adding a product: add its block to `sources.json` once its brief exists.
 
@@ -91,8 +105,13 @@ Start each new product with a 3-week pilot of one series and one community befor
 
 Read `references/accounts.md` before creating or changing any account. In short:
 
-- One set of accounts per product (TikTok, YouTube, Instagram as needed) plus one Side Quest Nexus account on
-  Bluesky (and X if the owner wants it). Each signs up with a product email alias on the owner's Fastmail, never a
+- One set of accounts per product (TikTok, YouTube, Instagram as needed, and a **Facebook Page**) plus one Side
+  Quest Nexus account on Bluesky (and X if the owner wants it). **Every social update goes to the product's
+  Facebook Page too** (owner, 2026-12-03), same caption and media as the Buffer channels. Free Buffer holds only 3
+  channels, so Facebook is posted directly: Pages sit in the Meta Business portfolio "Side Quest Nexus" (login
+  admin@sidequest.nexus); `ptemp on facebook 60` first; attach media with `setInputFiles` on the composer's file
+  input (clicking Photo/video attaches twice); turn on "Add AI label" on the settings screen for AI-narrated
+  videos; portrait videos become Reels. Scripts: `~/Work/marketing/.playwright-mcp/jobs/`. Each signs up with a product email alias on the owner's Fastmail, never a
   personal address.
 - Claude drives the browser (Playwright) through the non-secret steps: handle availability, the sign-up form's
   name/email/birthday fields, profile, bio, avatar, links, privacy settings. **The owner types every password,

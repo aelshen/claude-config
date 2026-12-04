@@ -45,3 +45,11 @@ What each place expects, and what to check before the first post there.
 
 Add to the product brief: the place, its rules (self-promotion, links, flair), who's there, and what kind of post
 works there. Then a 2-week stretch of helpful participation before any product mention.
+
+## Reddit traps
+
+- 2026-11-17: a new maker account (u/ahmad_sidequest, 4 days old) posting the same product link in a third sub within
+  three days got "removed by Reddit's filters" (sitewide spam filter, not the sub's mods). Fix: ask that sub's
+  mods by modmail to approve it from the queue. Prevent: space link posts several days apart, comment helpfully
+  without links in between, and consider leaving the link to a reply on young accounts. (Cause is the likely one,
+  not confirmed by Reddit.)
